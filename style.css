@@ -76,20 +76,27 @@ nav {
 
 /*------------------- Main -------------------*/
 
+main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+}
+
 #main-about {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100%;
+    padding: 1px 50px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 850px;
 }
 
 #about-me {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+    display: block;
     width: fit-content;
     max-width: 100%;
-    padding: 10px;
+    flex: 1;
 }
 
 .greeting {
@@ -115,4 +122,35 @@ nav {
     width: 708px;
     height: 829px;
     background-color: rgb(255 255 255 / 0);
+}
+
+#more {
+    display: flex;
+    justify-content: space-between;
+    width: 470px;
+    padding: 35px 1px;
+}
+
+#portfolio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius: 29px;
+    width: 250px;
+    height: 58px;
+    font-size: 20px;
+    align-items: center;
+}
+
+#know {
+    width: 190px;
+    height: 58px;
+    border-radius: 29px;
+    background-color: #131212;
+    border: 1px solid #201E1E;
+    color: #FFFFFF;
+    font-size: 18px;
 }
