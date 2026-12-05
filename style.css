@@ -6,9 +6,60 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'InterSemiBold';
+    src: url('assets/fonts/Inter_28pt-SemiBold.ttf');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'InterNormal';
+    src: url('assets/fonts/Inter_28pt-Regular.ttf');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SoraSemiBold';
+    src: url('assets/fonts/Sora-SemiBold.ttf');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GeometriaBold';
+    src: url('assets/fonts/geometria_bold.otf');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+b {
+    font-family: InterSemiBold;
+    color: rgb(255 255 255 / 0.9);
+}
+
+.geometria {
+    font-family: 'GeometriaBold', sans-serif;
+}
+
+.sora {
+    font-family: "SoraSemiBold", sans-serif;
+    font-weight: 700;
+}
 
 .inter {
-    font-family: "Inter", sans-serif;
+    font-family: "InterNormal", sans-serif;
+    font-weight: 500;
+}
+
+.inter-bold {
+    font-family: "InterSemiBold", sans-serif;
+    font-weight: 700;
 }
 
 .gilroy {
@@ -46,6 +97,7 @@ nav {
 #nav-links a{
     color: rgb(255 255 255 / 0.75);
     text-decoration: none;
+    font-size: 20px;
 }
 #nav-links a:hover {
     color: #e4e4e4;
@@ -80,6 +132,7 @@ main {
     width: 100%;
     flex: 1;
     display: flex;
+    flex-direction: column;
 }
 
 #main-about {
@@ -132,10 +185,11 @@ main {
 }
 
 #portfolio {
+    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 6px;
     background-color: #FFFFFF;
     color: #000000;
     border-radius: 29px;
@@ -153,4 +207,558 @@ main {
     border: 1px solid #201E1E;
     color: #FFFFFF;
     font-size: 18px;
+}
+
+.about-text {
+    color: rgb(255 255 255 / 0.75);
+    font-size: 16px;
+}
+
+#bit-about-me {
+    display: flex;
+    background-color: rgb(28 28 28 / 0.25);
+    backdrop-filter: blur(12px);
+    padding: 15px 25px;
+    border-radius: 42px;
+    text-align: center;
+    flex-direction: column;
+    gap: 25px;
+
+}
+#bit-about-me #stack {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+#bit-about-me #stack p {
+    margin: 0;
+}
+#bit-about-me #me {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+#bit-about-me #me p{
+    margin: 0;
+}
+
+#bit-about-me::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+
+    background: linear-gradient(
+            315deg,
+            rgba(255, 255, 255, 0.45) 0%,
+            rgba(255, 255, 255, 0) 50%,
+            rgba(255, 255, 255, 0.45) 100%
+    );
+
+    -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+}
+
+#sec-01 {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 250px 50px 1px 50px; /*top → right → bottom → left*/
+    gap: 90px;
+    flex: 1;
+    container-type: inline-size;
+}
+
+#sec-01 .about-text {
+    font-size: clamp(14px, 2.5cqw, 17px);
+    line-height: 1.5;
+}
+
+#sec-01-about {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.about-title {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+    margin: 0;
+    padding-bottom: 16px;
+}
+
+.section-header {
+    position: absolute;
+    top: 170px;
+    left: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #F5F0DC;
+}
+
+.section-header .sora {
+    color: #FFFFFF;
+}
+
+.divider {
+    width: 25px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.section-header .gilroy {
+    white-space: nowrap;
+}
+
+/* ---------- Секция ---------- */
+#sec-02 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 250px 50px 1px 50px; /*top → right → bottom → left*/
+    gap: 90px;
+    flex: 1;
+    container-type: inline-size;
+}
+
+#projects {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ---------- Карточка проекта ---------- */
+.project {
+    position: relative;
+    box-sizing: border-box;
+    width: 1250px;
+    max-width: 100%;
+    height: 350px;
+    display: flex;
+    padding: 13px 27px 13px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 25px;
+}
+
+/* Градиентная обводка карточки */
+.project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(105deg,
+    rgba(255, 255, 255, .45) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, .45) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+}
+
+/* ---------- Левая часть: текст ---------- */
+.project-description {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 40px 0 46px;
+}
+
+.project-name {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.project-text {
+    margin: 0;
+    max-width: 500px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.project-text b {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* ---------- Теги ---------- */
+.project-stack {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.stack {
+    padding: 4px 8px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+/* ---------- Правая часть: панель ---------- */
+.project-image {
+    /* Цвета по умолчанию (синий проект) */
+    --glow: rgba(86, 126, 218, .22);        /* свечение за кольцами */
+    --ring-fill: rgba(86, 126, 218, .5);    /* внешнее кольцо */
+    --ring-stroke: #567eda;                 /* обводка внутреннего круга */
+    --tile-stroke-a: #567eda;               /* обводка плитки: начало градиента */
+    --tile-stroke-b: #8ca3d6;               /* обводка плитки: конец градиента */
+    --grid: rgba(255, 255, 255, .2);        /* линии сетки */
+    --blue: #567eda;                        /* цвет SVG-иконки */
+    --frame-fill: #1b2036;                  /* заливка рамки SVG-иконки */
+
+    container-type: size;
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 25px;
+    background:
+            radial-gradient(circle 95cqh at 50% 50%, var(--glow) 0%, transparent 100%),
+            #000;
+}
+
+/* Сетка, растворяющаяся к краям */
+.project-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+            linear-gradient(to right, var(--grid) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 19cqh 19cqh;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(circle 59cqh at 50% 50%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(circle 59cqh at 50% 50%, #000 0%, transparent 100%);
+}
+
+/* Внешнее кольцо */
+.project-image .ring {
+    position: absolute;
+    width: 84.6cqh;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ring-fill);
+    display: grid;
+    place-items: center;
+}
+
+/* Внутренний круг */
+.project-image .ring::after {
+    content: "";
+    width: 78.2%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .5);
+    border: 1px solid var(--ring-stroke);
+}
+
+/* Плитка с иконкой */
+.project-image .tile {
+    position: relative;
+    z-index: 1;
+    width: 42.3cqh;
+    aspect-ratio: 1;
+    border-radius: 9cqh;
+    background: rgba(15, 15, 15, .86);
+    display: grid;
+    place-items: center;
+}
+
+/* Градиентная обводка плитки */
+.project-image .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(315deg, var(--tile-stroke-a), var(--tile-stroke-b));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+}
+
+/* ---------- Иконки ---------- */
+.project-image .tile svg {
+    width: 28cqh;
+    height: auto;
+    overflow: visible;
+}
+
+.project-image .icon * {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-image .icon .frame { stroke-width: 12; fill: var(--frame-fill); }
+.project-image .icon .dash  { stroke-dasharray: 12 15; }
+
+.project-image .icon-img {
+    display: block;
+    height: auto;
+    width: 35cqh;
+}
+
+/* ---------- PokeAPI: красная тема ---------- */
+#poke .project-image {
+    --glow: rgba(255, 77, 77, .22);
+    --ring-fill: rgba(255, 77, 77, .31);
+    --ring-stroke: rgba(255, 77, 77, .57);
+    --tile-stroke-a: #ff4d4d;
+    --tile-stroke-b: #f47171;
+}
+
+#poke .icon-img {
+    width: 43.8cqh;
+    image-rendering: pixelated; /* пиксельная графика без размытия */
+}
+
+/* ---------- Rick and Morty: зелёная тема ---------- */
+#ram .project-image {
+    --glow: rgba(105, 200, 76, .2);
+    --ring-fill: rgba(62, 230, 168, .5);
+    --ring-stroke: rgba(105, 200, 76, .57);
+    --tile-stroke-a: #3ee6a8;
+    --tile-stroke-b: #3ee6a8;
+}
+
+#ram .icon-img {
+    width: 51.5cqh;
+}
+
+#connections {
+    display: flex;
+    justify-content: space-between;
+}
+
+#connections-inner {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#k{
+    color: #FFFFFF;
+    font-size: 40px;
+}
+
+#connections-inner .inter {
+    font-size: 15px;
+}
+
+#connections-inner .port {
+    color: #000000;
+
+}
+
+#sec-03 {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 250px 50px 1px 50px; /*top → right → bottom → left*/
+    gap: 90px;
+    flex: 1;
+    container-type: inline-size;
+}
+
+#mddd {
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius: 29px;
+    width: 250px;
+    height: 58px;
+    font-size: 20px;
+    align-items: center;
+}
+
+.social-link {
+    display: flex;
+    width: 210px;
+    height: 210px;
+    background: rgb(255 255 255 / 0.05);
+    align-items: center;
+    justify-content: center;
+    border-radius: 42px;
+    backdrop-filter: blur(16px);
+}
+
+#telegram-button {
+    rotate: 6deg;
+    border: 1px solid #5DC4F3;
+    translate: 0 -60px;
+}
+
+#discord-button {
+    rotate: -6deg;
+    border: 1px solid #5865F2;
+    translate: 0 60px;
+}
+
+.social-link {
+    position: relative;
+}
+
+.social-link .arrow {
+    position: absolute;
+    width: 145px;
+    pointer-events: none;
+}
+
+/* Голубая стрелка: сверху слева от карточки Telegram */
+#telegram-button .arrow {
+    top: -60px;
+    left: -70px;
+}
+
+/* Синяя стрелка: снизу справа от карточки Discord */
+#discord-button .arrow {
+    bottom: -65px;
+    right: -70px;
+    width: 130px;
+}
+
+#social-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    translate: -90px 0;
+}
+
+.social-image {
+    width: 165px;
+    height: 165px;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+        padding: 150px 50px 0 50px; /*top → right → bottom → left*/
+}
+
+#footer-social {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 50px;
+}
+
+#links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px
+}
+#links p {
+    color: #FFFFFF;
+}
+
+.small-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.small-link {
+    position: relative;
+    display: flex;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #1a1a1a 0%, rgba(26, 26, 26, 0) 100%);
+}
+.small-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit; /* Возьмет 50% от .small-link */
+    padding: 1px; /* Толщина вашей рамки */
+    background: linear-gradient(to bottom, #262626 0%, rgba(38, 38, 38, 0) 100%);
+
+    /* Маска оставляет только полоску шириной в 1px по краю круга */
+    -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none; /* Чтобы рамка не мешала кликам по ссылке */
+}
+
+#footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    gap: 150px;
+}
+
+.link-title {
+    color: #FFFFFF;
+}
+
+.footer-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-link-a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px 0 30px; /*top → right → bottom → left*/
+}
+
+.copy-text {
+    color: rgb(255 255 255 / 0.75);
+}
+.copy-text b{
+    color: rgb(255 255 255 / 0.9);
 }
